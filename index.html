@@ -17,7 +17,7 @@
 <section class="search-area"><label class="search"><span>⌕</span><input id="searchInput" placeholder="Search anything, colour or bag number..."></label></section>
 <div class="section-head list-head"><div><div class="eyebrow">YOUR INVENTORY</div><h2 id="listTitle">All items</h2></div><button class="text-btn" id="clearFilter">View all</button></div>
 <div id="itemsGrid" class="items-grid"></div>
-<section class="bags-section"><div class="section-head"><div><div class="eyebrow">WHERE YOU STORED IT</div><h2>Storage bags</h2><p class="muted">Track the bag and the cupboard, trolley or shelf where it lives.</p></div><button class="secondary-btn" id="addStorageBtn">＋ Add / edit bag</button></div><div id="bagsList" class="bags-list"></div></section>
+<section class="bags-section"><div class="section-head"><div><div class="eyebrow">WHERE YOU STORED IT</div><h2>Storage bags</h2></div></div><div id="bagsList" class="bags-list"></div></section>
 <p class="footer-note">Your wardrobe stays on this device. Remember to export a backup regularly.</p>
 </main>
 <nav class="bottom-nav"><button class="active" data-scroll="top">⌂<span>Home</span></button><button data-scroll="categoryGrid">▦<span>Categories</span></button><button data-scroll="bagsList">▣<span>Storage</span></button><button id="navAdd">＋<span>Add item</span></button></nav>
@@ -30,14 +30,6 @@
 <div class="form-actions"><button type="button" class="secondary-btn" id="cancelForm">Cancel</button><button class="add-btn" type="submit">Save item</button></div><button type="button" id="deleteBtn" class="delete-btn hidden">Delete this item</button>
 </form></dialog>
 <dialog id="categoryDialog"><form id="categoryForm" class="category-form"><div class="dialog-head"><div><div class="eyebrow">MAKE IT YOURS</div><h2>Add a category</h2></div><button type="button" class="close-btn" id="closeCategory">×</button></div><label>Category name<input id="categoryName" required maxlength="40" placeholder="e.g. Hair clips, Skincare, Travel kits"></label><label>Emoji <input id="categoryEmoji" maxlength="4" value="📦" placeholder="📦"></label><div class="form-actions"><button type="button" class="secondary-btn" id="cancelCategory">Cancel</button><button class="add-btn" type="submit">Save category</button></div></form></dialog>
-<dialog id="storageDialog"><form id="storageForm"><div class="dialog-head"><div><div class="eyebrow">PHYSICAL STORAGE</div><h2>Bag location details</h2></div><button type="button" class="close-btn" id="closeStorage">×</button></div>
-<label>Storage bag number<input id="storageBagNumber" required placeholder="e.g. 01"></label>
-<label>Bag name / contents<input id="storageBagName" placeholder="e.g. Winter clothes, skincare extras"></label>
-<label>Where is this bag kept?<select id="storagePlace"><option value="">Choose a place</option><option>Cupboard</option><option>Wardrobe</option><option>Drawer</option><option>Trolley bag / suitcase</option><option>Under the bed</option><option>Loft</option><option>Storage box</option><option>Other</option></select></label>
-<label>Room<input id="storageRoom" placeholder="e.g. Bedroom"></label>
-<label>Shelf / compartment / position<input id="storagePosition" placeholder="e.g. Top shelf, left side"></label>
-<label>Notes<textarea id="storageNotes" rows="2" placeholder="Any extra details..."></textarea></label>
-<div class="form-actions"><button type="button" class="secondary-btn" id="cancelStorage">Cancel</button><button class="add-btn" type="submit">Save bag details</button></div></form></dialog>
 <input type="file" id="importInput" accept="application/json,.json" hidden>
 <div id="toast" role="status" class="toast"></div>
 <script src="app.js"></script>
