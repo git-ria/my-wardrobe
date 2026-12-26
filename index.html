@@ -29,6 +29,7 @@
 <label>Occasion <input id="itemOccasion" placeholder="e.g. Office, casual, wedding"></label><label>Notes <textarea id="itemNotes" rows="2" placeholder="Anything you want to remember..."></textarea></label>
 <div class="form-actions"><button type="button" class="secondary-btn" id="cancelForm">Cancel</button><button class="add-btn" type="submit">Save item</button></div><button type="button" id="deleteBtn" class="delete-btn hidden">Delete this item</button>
 </form></dialog>
+<dialog id="categoryDialog"><form id="categoryForm" class="category-form"><div class="dialog-head"><div><div class="eyebrow">MAKE IT YOURS</div><h2>Add a category</h2></div><button type="button" class="close-btn" id="closeCategory">×</button></div><label>Category name<input id="categoryName" required maxlength="40" placeholder="e.g. Hair clips, Skincare, Travel kits"></label><label>Emoji <input id="categoryEmoji" maxlength="4" value="📦" placeholder="📦"></label><div class="form-actions"><button type="button" class="secondary-btn" id="cancelCategory">Cancel</button><button class="add-btn" type="submit">Save category</button></div></form></dialog>
 <input type="file" id="importInput" accept="application/json,.json" hidden>
 <div id="toast" role="status" class="toast"></div>
 <script src="app.js"></script>
