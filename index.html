@@ -5,6 +5,47 @@
 <meta name="theme-color" content="#f6f1eb"><meta name="description" content="Private offline clothing and storage organiser">
 <link rel="manifest" href="manifest.json"><link rel="stylesheet" href="style.css">
 <title>Ria's Wardrobe</title>
+
+<style>
+/* Category action popup: preserve rounded look without clipping labels */
+#categoryActionDialog.category-action-dialog {
+  box-sizing: border-box;
+  width: min(360px, calc(100vw - 32px));
+  max-width: calc(100vw - 32px);
+  padding: 22px;
+  overflow: visible;
+}
+#categoryActionDialog .dialog-head {
+  gap: 12px;
+  min-width: 0;
+}
+#categoryActionDialog .dialog-head > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#categoryActionDialog .form-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+  width: 100%;
+  align-items: stretch;
+}
+#categoryActionDialog .form-actions button {
+  box-sizing: border-box;
+  min-width: 0;
+  width: 100%;
+  padding: 12px 10px;
+  white-space: nowrap;
+  overflow: visible;
+  text-overflow: clip;
+  font-size: 15px;
+}
+@media (max-width: 360px) {
+  #categoryActionDialog.category-action-dialog { padding: 18px 16px; }
+  #categoryActionDialog .form-actions { grid-template-columns: 1fr; }
+}
+</style>
+
 </head>
 <body>
 <header class="topbar"><div><div class="eyebrow">YOUR PERSONAL INVENTORY</div><h1>Ria's Wardrobe <span>✳</span></h1></div><button class="icon-btn" id="backupBtn" aria-label="Backup">⇧</button></header>
