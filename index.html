@@ -7,42 +7,64 @@
 <title>Ria's Wardrobe</title>
 
 <style>
-/* Category action popup: preserve rounded look without clipping labels */
+/* Category action dialog: override the shared dialog/button rules safely. */
 #categoryActionDialog.category-action-dialog {
-  box-sizing: border-box;
-  width: min(360px, calc(100vw - 32px));
-  max-width: calc(100vw - 32px);
-  padding: 22px;
-  overflow: visible;
+  box-sizing: border-box !important;
+  width: min(340px, calc(100vw - 32px)) !important;
+  max-width: calc(100vw - 32px) !important;
+  min-width: 0 !important;
+  padding: 22px 20px !important;
+  margin: auto !important;
+  overflow: visible !important;
+  border-radius: 24px !important;
 }
 #categoryActionDialog .dialog-head {
-  gap: 12px;
-  min-width: 0;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  width: 100% !important;
+  min-width: 0 !important;
 }
 #categoryActionDialog .dialog-head > div {
-  min-width: 0;
-  overflow-wrap: anywhere;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+}
+#categoryActionDialog #categoryActionTitle {
+  margin: 4px 0 0 !important;
+  white-space: normal !important;
+  overflow: visible !important;
+  overflow-wrap: anywhere !important;
 }
 #categoryActionDialog .form-actions {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 12px;
-  width: 100%;
-  align-items: stretch;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 12px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  margin: 20px 0 0 !important;
+  padding: 0 !important;
 }
-#categoryActionDialog .form-actions button {
-  box-sizing: border-box;
-  min-width: 0;
-  width: 100%;
-  padding: 12px 10px;
-  white-space: nowrap;
-  overflow: visible;
-  text-overflow: clip;
-  font-size: 15px;
-}
-@media (max-width: 360px) {
-  #categoryActionDialog.category-action-dialog { padding: 18px 16px; }
-  #categoryActionDialog .form-actions { grid-template-columns: 1fr; }
+#categoryActionDialog .form-actions > button {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+  flex: 0 0 auto !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  min-height: 52px !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 14px 16px !important;
+  white-space: nowrap !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  line-height: 1.35 !important;
+  font-size: 16px !important;
+  letter-spacing: normal !important;
 }
 </style>
 
@@ -71,7 +93,7 @@
 <div class="form-actions"><button type="button" class="secondary-btn" id="cancelForm">Cancel</button><button class="add-btn" type="submit">Save item</button></div><button type="button" id="deleteBtn" class="delete-btn hidden">Delete this item</button>
 </form></dialog>
 <dialog id="categoryDialog"><form id="categoryForm" class="category-form"><div class="dialog-head"><div><div class="eyebrow">MAKE IT YOURS</div><h2 id="categoryDialogTitle">Add a category</h2></div><button type="button" class="close-btn" id="closeCategory">×</button></div><label>Category name<input id="categoryName" required maxlength="40" placeholder="e.g. Hair clips, Skincare, Travel kits"></label><label>Emoji <input id="categoryEmoji" maxlength="4" value="📦" placeholder="📦"></label><div class="form-actions"><button type="button" class="secondary-btn" id="cancelCategory">Cancel</button><button class="add-btn" id="saveCategoryBtn" type="submit">Save category</button></div></form></dialog>
-<dialog id="categoryActionDialog" class="category-action-dialog"><div class="dialog-head"><div><div class="eyebrow">CATEGORY OPTIONS</div><h2 id="categoryActionTitle">Category</h2></div><button type="button" class="close-btn" id="cancelCategoryAction">×</button></div><div class="form-actions"><button type="button" class="secondary-btn" id="editCategoryAction">✏️ Edit</button><button type="button" class="delete-btn" id="deleteCategoryAction">🗑️ Delete</button></div><p class="muted">Long press a category to open these options.</p></dialog>
+<dialog id="categoryActionDialog" class="category-action-dialog"><div class="dialog-head"><div><div class="eyebrow">CATEGORY OPTIONS</div><h2 id="categoryActionTitle">Category</h2></div><button type="button" class="close-btn" id="cancelCategoryAction">×</button></div><div class="form-actions"><button type="button" class="secondary-btn" id="editCategoryAction">✏️ Edit</button><button type="button" class="delete-btn" id="deleteCategoryAction">🗑️ Delete</button></div></dialog>
 <input type="file" id="importInput" accept="application/json,.json" hidden>
 <div id="toast" role="status" class="toast"></div>
 <script src="app.js"></script>
